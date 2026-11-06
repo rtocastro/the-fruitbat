@@ -438,17 +438,17 @@ export const events = [
         },
 
         topics: [
-            "Ecuador Palora dragon fruit seeds",
-            "Growing dragon fruit from seed",
+            "Introducing the Dragonfruit Y community grow-along",
+            "Growing yellow dragon fruit seedlings",
             "Understanding seed-grown genetic variation",
-            "Sharing growing experiences",
+            "Documenting plant growth and development",
             "Connecting with Southern California fruit growers",
         ],
 
         takeaways: [
-            "Ecuador Palora dragon fruit seeds while supplies last",
-            "Access to free seed-growing resources",
-            "An invitation to join a community grow-along",
+            "A numbered Dragonfruit Y seedling while supplies last",
+            "Access to the free Dragonfruit Y Field Dex",
+            "An invitation to join the community grow-along",
             "An opportunity to connect with local fruit growers",
         ],
 

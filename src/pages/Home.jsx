@@ -61,7 +61,15 @@ const firstSteps = [
 export default function Home() {
   const reducedMotion = useReducedMotion();
   const featuredPlant = featuredPlants[0];
-  const featuredEvent = featuredEvents[0];
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const featuredEvent = [...featuredEvents]
+    .filter((event) => {
+      const eventDate = new Date(`${event.dateISO}T00:00:00`);
+      return eventDate >= today;
+    })
+    .sort((a, b) => a.dateISO.localeCompare(b.dateISO))[0];
 
   return (
     <main>
@@ -265,9 +273,19 @@ export default function Home() {
             <span className="home-events-heart">♡</span>
 
             <div className="home-events-date-card">
-              <span>SEP</span>
-              <strong>19</strong>
-              <small>2026</small>
+              <span>
+                {new Date(`${featuredEvent.dateISO}T00:00:00`)
+                  .toLocaleDateString("en-US", { month: "short" })
+                  .toUpperCase()}
+              </span>
+
+              <strong>
+                {new Date(`${featuredEvent.dateISO}T00:00:00`).getDate()}
+              </strong>
+
+              <small>
+                {new Date(`${featuredEvent.dateISO}T00:00:00`).getFullYear()}
+              </small>
             </div>
           </div>
         </section>
